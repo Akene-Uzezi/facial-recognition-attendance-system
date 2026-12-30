@@ -7,7 +7,7 @@ app = FaceAnalysis(
 )
 app.prepare(ctx_id=-1, det_size=(640, 640))
 
-img = cv2.imread("photo_0.jpg")
+img = cv2.imread("photo_0.jpeg")
 if img is None:
     raise SystemExit("Could not read photo")
 faces = app.get(img)
