@@ -7,7 +7,7 @@ app = FaceAnalysis(
 )
 app.prepare(ctx_id=-1, det_size=(640, 640))
 
-img = cv2.imread("photo_0.jpeg")
+img = cv2.imread("photo_1.jpg")
 if img is None:
     raise SystemExit("Could not read photo")
 faces = app.get(img)
@@ -31,5 +31,5 @@ for face in faces:
     )
 
 cv2.imshow("detections", img)
-cv2.waitKey(0)
-cv2.destroyAllWindows()
+if cv2.waitKey(0) & 0xFF == ord("q"):
+    cv2.destroyAllWindows()
