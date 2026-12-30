@@ -1,13 +1,15 @@
-#! usr/bin/env python3
+#!/usr/bin/env python3
 import cv2
 from insightface.app import FaceAnalysis
 
 app = FaceAnalysis(
-    name="buffalo_1", allowed_modules=["detection"], providers=["CPUExecutionProvider"]
+    name="buffalo_l", allowed_modules=["detection"], providers=["CPUExecutionProvider"]
 )
 app.prepare(ctx_id=-1, det_size=(640, 640))
 
-img = cv2.imread("learn_tests/photo_0.jpg")
+img = cv2.imread("photo_0.jpg")
+if img is None:
+    raise SystemExit("Could not read photo")
 faces = app.get(img)
 print("faces found:", len(faces))
 
@@ -27,3 +29,7 @@ for face in faces:
         (0, 255, 0),
         2,
     )
+
+cv2.imshow("detections", img)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
