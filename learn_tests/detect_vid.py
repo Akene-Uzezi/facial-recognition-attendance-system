@@ -5,7 +5,7 @@ from insightface.app import FaceAnalysis
 app = FaceAnalysis(
     name="buffalo_l", allowed_modules=["detection"], providers=["CPUExecutionProvider"]
 )
-app.prepare(ctx_id=-1, det_size=(640, 640))
+app.prepare(ctx_id=-1, det_size=(320, 320))
 
 cam = cv2.VideoCapture(0)
 
@@ -15,6 +15,8 @@ while True:
         break
     faces = app.get(frame)
     for face in faces:
+        if face.det_score < 0.5:
+            continue
         x1, y1, x2, y2 = face.bbox.astype(int)
         cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 255, 0), 2)
 
