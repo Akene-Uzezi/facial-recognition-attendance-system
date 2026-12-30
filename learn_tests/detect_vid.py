@@ -20,6 +20,16 @@ while True:
         x1, y1, x2, y2 = face.bbox.astype(int)
         cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 255, 0), 2)
 
+        cv2.putText(
+            frame,
+            f"{face.det_score:.2f}",
+            (x1, y1 - 8),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.6,
+            (0, 255, 0),
+            2,
+        )
+
         for x, y in face.kps.astype(int):
             cv2.circle(frame, (x, y), 3, (0, 0, 255), -1)
     cv2.imshow("faces", frame)
