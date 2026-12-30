@@ -30,6 +30,14 @@ for face in faces:
         2,
     )
 
+cv2.namedWindow("detections", cv2.WINDOW_NORMAL)
+cv2.resizeWindow("detections", 1000, 700)
 cv2.imshow("detections", img)
-if cv2.waitKey(0) & 0xFF == ord("q"):
-    cv2.destroyAllWindows()
+
+while True:
+    key = cv2.waitKey(50) & 0xFF
+    if key in (ord("q"), 27):
+        break
+    if cv2.getWindowProperty("detections", cv2.WND_PROP_VISIBLE) < 1:
+        break
+cv2.destroyAllWindows()
