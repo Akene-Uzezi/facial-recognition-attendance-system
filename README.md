@@ -1,6 +1,6 @@
 # Facial Recognition Attendance System
 
-A Python prototype for detecting faces from a camera/video stream using OpenCV and InsightFace (buffalo_l model).
+A Python prototype for detecting faces from a camera/video stream using OpenCV and InsightFace (buffalo_l model), plus face enrollment and recognition.
 
 ## Project structure
 
@@ -8,9 +8,17 @@ A Python prototype for detecting faces from a camera/video stream using OpenCV a
 .
 ├── README.md
 ├── commit.sh                 # commit + push helper
+├── photo_0.jpeg              # sample photo used by detection tests
 ├── photo_0.jpg               # sample photo used by detection tests
+├── photo_1.jpg               # sample photo used by detection tests
 ├── .gitignore
-├── .venv/                    # virtual environment
+├── .venv/                    # virtual environment (ignored)
+├── data/                     # recognition gallery store (ignored)
+│   └── gallery.pkl           # enrolled face embeddings (pickle)
+├── enroll_rec/               # enrollment and recognition scripts
+│   ├── common.py             # shared InsightFace app + gallery I/O
+│   ├── enroll.py             # capture face embeddings via webcam into gallery
+│   └── recognise.py          # match faces from webcam or image against gallery
 └── learn_tests/
     ├── cam_test.py           # show live camera feed
     ├── cam_test_draw.py      # draw overlay rectangle/text on camera frames
@@ -25,6 +33,7 @@ A Python prototype for detecting faces from a camera/video stream using OpenCV a
 - Python 3
 - `opencv-python`
 - `insightface`
+- `numpy`
 
 Dependencies are installed in `.venv`.
 
@@ -39,7 +48,7 @@ python learn_tests/cam_test_detect.py
 
 Press `q` to quit the camera/video windows where applicable.
 
-### Scripts
+### Detection scripts
 
 | Script | Description |
 | -------- | ------------- |
@@ -50,6 +59,17 @@ Press `q` to quit the camera/video windows where applicable.
 | `cam_test_detect.py` | Detect faces/landmarks in `photo_0.jpg` and show detections |
 | `detect_vid.py` | Live face detection from the camera |
 
+### Enrollment & recognition
+
+| Command | Description |
+| ------- | ----------- |
+| `python enroll_rec/enroll.py <name>` | Capture up to 8 face embeddings for `<name>` from the webcam (press space to capture, `q` to quit). Saved to `data/gallery.pkl`. |
+| `python enroll_rec/recognise.py` | Live face recognition from the webcam; names are annotated on frames. Press `q` to quit. |
+| `python enroll_rec/recognise.py --image <file>` | Recognise faces in an image instead of the webcam. |
+
 ## Notes
 
 - InsightFace uses the `buffalo_l` detection model on `CPUExecutionProvider`.
+- Enrollment requires exactly one face in view per capture.
+- `recognise.py` requires a non-empty gallery; run `enroll.py` first.
+- `data/`, `photo_*.jpg`, `run.sh`, and `commit.sh` are gitignored.
