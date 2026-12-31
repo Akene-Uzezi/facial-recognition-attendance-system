@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from insightface.app import FaceAnalysis
 
-GALLERY_FILE = Path("data/gallery.pk1")
+GALLERY_FILE = Path("data/gallery.pkl")
 
 
 def load_app():
