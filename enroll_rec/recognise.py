@@ -2,11 +2,9 @@ import argparse
 
 import cv2
 
-import numpy as np
 
-from common import load_app, load_gallery
+from common import load_app, load_gallery, match
 
-THRESHOLD = 0.4
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--image", help="recognise faces in an image instead of the webcam")
@@ -18,20 +16,9 @@ if not gallery:
     raise SystemError("Gallery is empty. Run enroll_rec/enroll.py first")
 
 
-def match(emb):
-    best_name, best_score = "unknown", -1.0
-    for name, embs in gallery.items():
-        score = float(np.max(np.stack(embs) @ emb))
-        if score > best_score:
-            best_name, best_score = name, score
-    if best_score < THRESHOLD:
-        return "unknown", best_score
-    return best_name, best_score
-
-
 def annotate(frame):
     for f in app.get(frame):
-        name, score = match(f.normed_embedding)
+        name, score = match(f.normed_embedding, gallery)
         x1, y1, x2, y2 = f.bbox.astype(int)
         color = (0, 255, 0) if name != "unknown" else (0, 0, 255)
         cv2.rectangle(frame, (x1, y1), (x2, y2), color, 2)
