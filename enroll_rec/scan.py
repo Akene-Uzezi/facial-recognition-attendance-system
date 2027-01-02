@@ -42,7 +42,7 @@ def recognise_frame(app, gallery, frame):
             continue
         name, score = match(face.normed_embedding, gallery)
         if name != "unknown":
-            seen[name] = max(seen(name, -1.0), score)
+            seen[name] = max(seen.get(name, -1.0), score)
     return seen
 
 
@@ -52,4 +52,15 @@ def run_scan(app, gallery, cam):
     if not frames:
         frames = grab_burst(cam)
     if not frames:
-        return {"status": "failed", "seen": {}, "frames", 0, "seconds": 0.0}
+        return {"status": "failed", "seen": {}, "frames": 0, "seconds": 0.0}
+    seen = {}
+    for frame in frames:
+        for name, score in recognise_frame(app, gallery, frame).items():
+            seen[name] = max(seen.get(name, -1.0), score)
+
+    return {
+        "status": "completed",
+        "seen": seen,
+        "frames": len(frames),
+        "seconds": time.perf_counter() - start,
+    }
